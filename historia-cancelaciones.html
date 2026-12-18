@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reservar pronto, cancelar después</title>
+<meta name="claude:search" content="Historia visual interactiva sobre cancelaciones hoteleras en dos hoteles de Portugal. Se recorre con scroll y los gráficos cambian en cada paso, con filtro por hotel. Muestra cómo la antelación de la reserva y el canal se relacionan con la cancelación.">
+<style>
+:root{--bg:#faf9f6;--ink:#1c1c1a;--mut:#66645e;--grid:#e4e2dc;--hi:#c2410c;--b:#2563a8;--g:#8a877f;--card:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#171716;--ink:#f0eee8;--mut:#aaa79e;--grid:#34332f;--hi:#e8703a;--b:#5a9be0;--g:#8f8c84;--card:#20201e}}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Source Sans 3",system-ui,sans-serif}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;line-height:1.15}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+</head><body>
+<style>header{max-width:820px;margin:auto;padding:12vh 20px 6vh}header h1{font-size:clamp(34px,6vw,60px);margin:.1em 0 .4em}header p{font-size:21px;color:var(--mut)}.k{letter-spacing:.12em;text-transform:uppercase;font-size:13px;color:var(--hi);font-weight:600}</style>
+<header><div class="k">Cancelaciones hoteleras · Portugal, 2015–2017</div>
+<h1>Reservar pronto, cancelar después</h1>
+<p>Más de una de cada tres reservas de estos dos hoteles (Lisboa y Algarve) acabó cancelada. ¿Tiene algo que ver con cuánto tiempo antes se hizo? Sí, pero sobre todo en un canal.</p>
+<p style="font-size:16px">117.395 reservas tras la limpieza de datos. Baja para seguir la historia ↓</p></header>
+<style>
+.wrap{display:grid;grid-template-columns:minmax(260px,360px) 1fr;gap:40px;max-width:1200px;margin:auto;padding:0 20px}
+.fig{position:sticky;top:8vh;align-self:start;background:var(--card);border:1px solid var(--grid);border-radius:12px;padding:18px}
+.fig h3{margin:0;font-size:19px;line-height:1.3}.fig .sub{color:var(--mut);font-size:15px}
+.fig svg{width:100%;height:auto;display:block}
+.step{min-height:80vh;display:flex;flex-direction:column;justify-content:center;opacity:.28;transition:opacity .4s}
+.step.on{opacity:1}.step h2{font-size:28px;margin:.2em 0}.step b{color:var(--hi)}
+.f{display:flex;gap:8px;margin-top:10px;visibility:hidden}.f.show{visibility:visible}
+.f button{font:inherit;font-size:15px;padding:6px 14px;border-radius:99px;border:1px solid var(--grid);background:transparent;color:var(--ink);cursor:pointer}
+.f button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:14px;line-height:1.35;padding:6px 10px;border-radius:6px;display:none;z-index:9}
+@media(max-width:860px){.wrap{display:flex;flex-direction:column-reverse;gap:0}.fig{position:sticky;top:0;z-index:2;padding:10px}.wrap{flex-direction:column}.fig{order:-1}.step{min-height:70vh}}
+</style>
+<div class="wrap"><div id="steps">
+<section class="step on"><div class="k">1 · La intuición</div><h2>Cuanto antes se reserva, más se cancela</h2><p>Entre quienes reservan en la última semana cancela <b>1 de cada 10</b>. Con más de un año de antelación, <b>2 de cada 3</b>.</p><p>Podríamos acabar aquí. Pero esta curva esconde una trampa.</p></section>
+<section class="step"><div class="k">2 · La trampa</div><h2>Parte del efecto es el tipo de depósito</h2><p>Las reservas marcadas como <i>no reembolsables</i> figuran como canceladas en el <b>99 %</b> de los casos y distorsionan la comparación.</p><p>Si miramos solo las reservas sin depósito (87 % del total), la relación sigue ahí hasta el año de antelación (del 9 % al 40 %), pero el pico de más de 365 días desaparece.</p></section>
+<section class="step"><div class="k">3 · El giro</div><h2>No ocurre igual en todos los canales</h2><p>En la última semana, agencias online, agencias tradicionales y venta directa cancelan parecido: entre el 8 % y el 12 %.</p><p>Reservando entre seis meses y un año antes, las agencias online llegan al <b>53 %</b>. Las tradicionales se quedan en el 20 % y la venta directa en el 25 %.</p></section>
+<section class="step"><div class="k">4 · La comprobación</div><h2>¿Es cosa de uno de los dos hoteles?</h2><p>No. Usa los botones del gráfico para ver el hotel urbano de Lisboa y el resort del Algarve por separado: la línea de agencias online se despega en ambos.</p></section>
+<section class="step"><div class="k">5 · Qué hacer con esto</div><h2>El riesgo no es la antelación, es la antelación <i>en ese canal</i></h2><p>Para quien gestiona ingresos, una política única de cancelación trata igual reservas muy distintas. Tiene sentido probar <b>condiciones específicas para reservas online hechas con más de una semana</b>: reconfirmación, depósito parcial o previsión de ocupación ajustada.</p><p style="font-size:16px;color:var(--mut)">Probar, no dar por hecho: estos datos muestran una asociación y no demuestran que cambiar la política reduzca las cancelaciones.</p></section>
+</div>
+<div class="fig"><h3 id="t"></h3><div class="sub" id="s"></div>
+<div class="f" id="f"><button data-h="all" aria-pressed="true">Ambos hoteles</button><button data-h="city">Lisboa (urbano)</button><button data-h="resort">Algarve (resort)</button></div>
+<svg id="c" viewBox="0 0 700 440" role="img"></svg></div></div>
+<div id="tip"></div>
+<style>footer{max-width:820px;margin:8vh auto;padding:0 20px 8vh;font-size:16px;color:var(--mut)}footer h2{color:var(--ink);font-size:22px}footer table{border-collapse:collapse;width:100%;font-size:14px}footer td,footer th{padding:5px;border-bottom:1px solid var(--grid);text-align:right}footer td:first-child,footer th:first-child{text-align:left}summary{cursor:pointer;color:var(--ink)}</style>
+<footer><h2>Lo que estos datos no dicen</h2>
+<ul><li>Son dos hoteles de Portugal, con llegadas entre julio de 2015 y agosto de 2017. No se pueden generalizar al sector.</li>
+<li>La relación es observacional: precio, política de cancelación gratuita o perfil de cliente podrían explicar parte de la diferencia.</li>
+<li>Los gráficos 3 y 4 muestran los tres canales indicados, sin depósito y hasta 365 días de antelación. Quedan fuera grupos, empresas y otros segmentos.</li>
+<li>El dataset no tiene identificador de reserva y contiene filas idénticas. Al excluirlas, el patrón se mantiene (online: del 9 % al 52 %).</li></ul>
+<details><summary>Ver los datos en una tabla</summary><div style="overflow-x:auto"><table id="tb"></table></div></details>
+<p>Fuente: Antonio, N., de Almeida, A. y Nunes, L. (2019). Hotel booking demand datasets. <i>Data in Brief</i>, 22, 41–49. Elaboración propia.</p></footer>
+<script>
+const D={"all": [[18601, 1803], [18647, 5248], [29292, 11111], [26304, 11802], [21422, 11918], [3129, 2127]], "nodep": [[18474, 1699], [18125, 4767], [26879, 8707], [22125, 7741], [15783, 6305], [1261, 261]], "seg": {"all": {"Online TA": [[8117, 756], [10846, 3490], [16385, 6518], [13197, 5886], [7453, 3984]], "Offline TA/TO": [[1835, 215], [2385, 321], [4951, 875], [4915, 910], [4060, 803]], "Direct": [[5073, 408], [2266, 434], [2360, 488], [1800, 342], [833, 210]]}, "city": {"Online TA": [[4851, 561], [7644, 2639], [11743, 4666], [9407, 4050], [4863, 2519]], "Offline TA/TO": [[1010, 174], [1448, 210], [3443, 698], [2869, 635], [2222, 446]], "Direct": [[2197, 242], [1183, 243], [1221, 271], [994, 184], [363, 89]]}, "resort": {"Online TA": [[3266, 195], [3202, 851], [4642, 1852], [3790, 1836], [2590, 1465]], "Offline TA/TO": [[825, 41], [937, 111], [1508, 177], [2046, 275], [1838, 357]], "Direct": [[2876, 166], [1083, 191], [1139, 217], [806, 158], [470, 121]]}}},L=["0–7","8–30","31–90","91–180","181–365","+365"],S=[["Online TA","Agencias online","--hi",4],["Offline TA/TO","Agencias tradicionales","--b",2.5],["Direct","Venta directa","--g",2.5]];
+const svg=document.getElementById('c'),tip=document.getElementById('tip'),$=i=>document.getElementById(i);
+let step=0,h='all';const X0=48,Y0=380,H=340,y=p=>Y0-p/70*H;
+const P=a=>100*a[1]/a[0],F=n=>n.toLocaleString('es-ES'),R=n=>Math.round(n);
+function grid(){let o='';for(let v=0;v<=70;v+=10)o+=`<line x1="${X0}" x2="690" y1="${y(v)}" y2="${y(v)}" stroke="var(--grid)"/><text x="${X0-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mut)">${v}%</text>`;return o+`<text x="365" y="430" text-anchor="middle" font-size="13" fill="var(--mut)">Días entre la reserva y la llegada</text>`}
+function bars(d,hl){let o=grid(),w=642/6;d.forEach((a,i)=>{let p=P(a),x=X0+i*w+w*.2,t=y(p);o+=`<path d="M${x} ${Y0}V${t+4}q0-4 4-4h${w*.6-8}q4 0 4 4V${Y0}Z" fill="var(${hl&&i==5?'--hi':'--b'})" data-t="${L[i]} días|${p.toFixed(1)}% cancelado|${F(a[0])} reservas"/><text x="${x+w*.3}" y="${t-8}" text-anchor="middle" font-size="15" font-weight="600" fill="var(--ink)">${R(p)}%</text><text x="${x+w*.3}" y="${Y0+20}" text-anchor="middle" font-size="13" fill="var(--mut)">${L[i]}</text>`});return o}
+function lines(d){let o=grid(),xs=i=>X0+30+i*108;L.slice(0,5).forEach((l,i)=>o+=`<text x="${xs(i)}" y="${Y0+20}" text-anchor="middle" font-size="13" fill="var(--mut)">${l}</text>`);
+S.forEach(([k,n,c,sw])=>{let a=d[k];o+=`<polyline fill="none" stroke="var(${c})" stroke-width="${sw}" stroke-linejoin="round" points="${a.map((q,i)=>xs(i)+','+y(P(q))).join(' ')}"/>`;a.forEach((q,i)=>o+=`<circle cx="${xs(i)}" cy="${y(P(q))}" r="5" fill="var(${c})" stroke="var(--card)" stroke-width="2"/><circle cx="${xs(i)}" cy="${y(P(q))}" r="14" fill="transparent" data-t="${n} · ${L[i]} días|${P(q).toFixed(1)}% cancelado|${F(q[0])} reservas"/>`);
+o+=`<text x="${xs(4)+14}" y="${y(P(a[4]))+5}" font-size="17" font-weight="600" fill="var(--ink)">${R(P(a[4]))}%</text>`});
+S.forEach(([k,n,c],j)=>o+=`<circle cx="${X0+22}" cy="${16+j*22}" r="6" fill="var(${c})"/><text x="${X0+36}" y="${21+j*22}" font-size="14" fill="var(--ink)">${n}</text>`);return o}
+const T=[["% de reservas canceladas, según antelación","Todas las reservas"],["% de reservas canceladas, según antelación","Solo reservas sin depósito"],["Las agencias online se despegan tras la primera semana","% cancelado · reservas sin depósito"],["El patrón se repite en los dos hoteles","% cancelado · reservas sin depósito"],["Dónde mirar primero: reservas online anticipadas","% cancelado · reservas sin depósito"]];
+function draw(){$('t').textContent=T[step][0];$('s').textContent=T[step][1];$('f').classList.toggle('show',step==3);svg.innerHTML=step==0?bars(D.all,1):step==1?bars(D.nodep,0):lines(D.seg[step==3?h:'all'])}
+const st=[...document.querySelectorAll('.step')];
+function onScroll(){let m=innerHeight*(innerWidth<860?.75:.5),b=0,bd=1e9;st.forEach((e,i)=>{let r=e.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-m);if(d<bd){bd=d;b=i}});if(b!=step){step=b;st.forEach((e,i)=>e.classList.toggle('on',i==b));draw()}}
+addEventListener('scroll',onScroll,{passive:true});
+$('f').onclick=e=>{if(!e.target.dataset.h)return;h=e.target.dataset.h;[...$('f').children].forEach(b=>b.setAttribute('aria-pressed',b==e.target));draw()};
+svg.onpointermove=e=>{let t=e.target.dataset.t;if(!t){tip.style.display='none';return}tip.innerHTML=t.split('|').join('<br>');tip.style.display='block';tip.style.left=Math.min(e.clientX+14,innerWidth-230)+'px';tip.style.top=(e.clientY+14)+'px'};
+svg.onpointerleave=()=>tip.style.display='none';
+$('tb').innerHTML='<tr><th>Canal (sin depósito)</th>'+L.slice(0,5).map(l=>`<th>${l}</th>`).join('')+'</tr>'+S.map(([k,n])=>`<tr><td>${n}</td>${D.seg.all[k].map(q=>`<td>${P(q).toFixed(1)}%</td>`).join('')}</tr>`).join('');
+draw();
+</script></body></html>
